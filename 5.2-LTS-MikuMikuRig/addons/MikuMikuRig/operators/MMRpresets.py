@@ -3,7 +3,7 @@ import os
 
 import bpy
 
-from addon_release.MikuMikuRig.common.i18n.i18n import i18n
+from ....common.i18n.i18n import i18n
 
 
 class mmrmakepresetsOperator(bpy.types.Operator):
