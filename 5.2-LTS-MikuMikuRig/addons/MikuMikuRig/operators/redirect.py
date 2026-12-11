@@ -1,5 +1,6 @@
 import os
 import bpy
+from ....common.i18n.i18n import i18n
 
 class MMR_redirect(bpy.types.Operator):
     """ Import FBX actions """
@@ -377,6 +378,10 @@ class MMR_redirect(bpy.types.Operator):
         # 弹出文件选择对话框
         context.window_manager.fileselect_add(self)
         return {'RUNNING_MODAL'}
+
+    def draw(self, context):
+        layout = self.layout
+        layout.prop(bpy.context.active_object.mmr, "Manually_adjust_FBX_movements", text=i18n("Manually adjust FBX movements"))
 
 class MMR_Import_VMD(bpy.types.Operator):
     """ Import VMD actions """
@@ -860,3 +865,8 @@ class MMR_Import_VMD(bpy.types.Operator):
         # 弹出文件选择对话框
         context.window_manager.fileselect_add(self)
         return {'RUNNING_MODAL'}
+
+    def draw(self, context):
+        layout = self.layout
+        layout.prop(bpy.context.active_object.mmr, "Manually_adjust_VMD_movements", text=i18n("Manually adjust VMD movements"))
+        layout.prop(bpy.context.active_object.mmr, "IK_import_bool", text=i18n("Enable VMD IK import（Mandatory）"))

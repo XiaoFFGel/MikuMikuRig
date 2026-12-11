@@ -827,8 +827,10 @@ class mmrrigOperator(bpy.types.Operator):
                             bpy.ops.armature.calculate_roll(type=roll_thumb)
                             bpy.ops.armature.select_all(action='DESELECT')
 
+            """
             bjiy_1 = ['thigh.L', 'shin.L',
                       'thigh.R', 'shin.R']
+            """
 
             bjiy_2 = ['spine', 'spine.001',
                       'spine.002', 'spine.003',
@@ -912,6 +914,13 @@ class mmrrigOperator(bpy.types.Operator):
                                     # 删除所有的约束
                                     for constraint in key_bone.constraints:
                                         key_bone.constraints.remove(constraint)
+
+            bpy.ops.object.mode_set(mode='EDIT')  # 切到编辑模式
+            # spine保证相连
+            for bone_name in ['spine.001', 'spine.002', 'spine.003']:
+                if bone_name in RIG.data.edit_bones:
+                    bone = RIG.data.edit_bones[bone_name]
+                    bone.use_connect = True
 
             bpy.context.view_layer.objects.active = RIG
             bpy.ops.object.mode_set(mode='POSE')  # 切到姿态模式

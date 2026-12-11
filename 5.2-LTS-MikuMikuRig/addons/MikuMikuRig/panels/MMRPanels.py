@@ -634,12 +634,15 @@ class MMD_Rig_Opt_Polar(bpy.types.Panel):
     def draw(self, context: bpy.types.Context):
         layout = self.layout
         mmr = context.object.mmr
-        layout.prop(mmr, "py_presets", text=i18n('presets'))
+
+        row = layout.row(align=True)
+        row.prop(mmr, "py_presets", text=i18n('presets'))
+        row.operator(MMR_OT_OpenPresetFolder.bl_idname, icon='FILE_FOLDER', text="")
+
         layout.prop(mmr, "frame_step", text=i18n('Bake Frame Step'))
         layout.operator(MMR_redirect.bl_idname, icon='OUTLINER_DATA_ARMATURE')
         layout.operator(MMR_Import_VMD.bl_idname, icon='OUTLINER_OB_ARMATURE')
         layout.operator(mmrexportvmdactionsOperator.bl_idname, text="Export VMD actions", icon='ANIM')
-        layout.operator(MMR_OT_OpenPresetFolder.bl_idname, icon='FILE_FOLDER')
         layout.prop(mmr, "boolean", text=i18n("Extras"), toggle=True,icon="PREFERENCES")
         if mmr.boolean:
             layout.prop(mmr, "Manually_adjust_FBX_movements", text=i18n("Manually adjust FBX movements"))

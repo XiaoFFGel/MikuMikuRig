@@ -11,7 +11,7 @@ class ProxyModelOperator(bpy.types.Operator):
     @classmethod
     def poll(cls, context):
         obj = context.view_layer.objects.active
-        return obj is not None and obj.type == 'ARMATURE'
+        return obj is not None and obj.type == 'ARMATURE' and 'RIG' in obj.name
 
     def execute(self, context: bpy.types.Context):
         arm = context.view_layer.objects.active
