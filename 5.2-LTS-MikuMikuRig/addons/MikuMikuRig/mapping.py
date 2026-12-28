@@ -166,7 +166,9 @@ class MMR_BAC_OT_OpenPresetFolder(bpy.types.Operator):
     bl_label = '打开预设文件夹'
 
     def execute(self, context):
-        os.system('explorer ' + bpy.utils.resource_path('USER') + '/scripts/presets/mmr_kumopult_bac')
+        path = os.path.join(bpy.utils.resource_path('USER'), 'scripts', 'presets', 'mmr_kumopult_bac')
+        os.makedirs(path, exist_ok=True)
+        bpy.ops.wm.path_open(filepath=path)
         return {'FINISHED'}
 
 
