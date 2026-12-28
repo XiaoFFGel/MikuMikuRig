@@ -405,6 +405,11 @@ class MMR_Import_VMD(bpy.types.Operator):
             bpy.ops.object.mode_set(mode='OBJECT')  # 进入物体模式
 
             if obj_a and obj_b:
+                # 即使无需缩放，后续静置姿势和脚尖 IK 调整也只操作临时骨架。
+                bpy.ops.object.select_all(action='DESELECT')
+                obj_a.select_set(True)
+                bpy.context.view_layer.objects.active = obj_a
+
                 # 获取目标Z轴尺寸和当前Z轴尺寸
                 target_z = obj_b.dimensions.z
                 current_z = obj_a.dimensions.z
@@ -428,9 +433,6 @@ class MMR_Import_VMD(bpy.types.Operator):
                 bpy.context.view_layer.update()
 
                 # 应用缩放变换
-                bpy.ops.object.select_all(action='DESELECT')
-                obj_a.select_set(True)
-                bpy.context.view_layer.objects.active = obj_a
                 bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
 
         mmr = context.object.mmr
@@ -545,6 +547,17 @@ class MMR_Import_VMD(bpy.types.Operator):
                 bone_a.location = bone_b_location  # 恢复位置
                 bone_a.scale = bone_b_scale  # 恢复缩放
                 bpy.ops.pose.armature_apply(selected=False)
+
+        # 足首改为目标脚掌朝向后，脚尖 IK 仍在模板的旧位置。
+        # 整体平移 IK 骨骼，保留 VMD 位移所依赖的局部轴向。
+        bpy.ops.object.mode_set(mode='EDIT')
+        bones = fbx_arm.data.edit_bones
+        for side in ('L', 'R'):
+            ankle = bones.get(f'足首.{side}')
+            toe_ik = bones.get(f'つま先ＩＫ.{side}')
+            if ankle and toe_ik:
+                toe_ik.translate(ankle.tail - toe_ik.head)
+        bpy.ops.object.mode_set(mode='POSE')
 
         bpy.context.view_layer.objects.active = arm
         arm.select_set(True)
