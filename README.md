@@ -32,6 +32,13 @@ The original 0.56 version of the MMR plugin did not support higher Blender versi
 
 ---
 
+## 推荐插件 / Recommended Addons
+
+- [MorphRig](https://github.com/RyuuRead/MorphRig) by @RyuuRead — 程序化表情板与 2D 口型摇杆生成器，可直接嵌入 MMR 的 `RIG-*` 骨架与 N 面板。在 MMR 自带的表情面板完成前，推荐用它管理形态键表情。
+  Procedural facial board & 2D mouth joystick generator that docks into MMR's `RIG-*` armature and N-Panel. Recommended until MMR's built-in expression panel is finished.
+
+---
+
 ## 视频教程 / Video Tutorials
 
 - [视频演示（Bilibili）](https://www.bilibili.com/video/BV1FnzpYKE8R)
